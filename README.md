@@ -5,9 +5,9 @@
 
 ## 在线使用
 
-> 开启 GitHub Pages 后,把下面的链接发给同学即可直接打开使用:
->
-> `https://<你的GitHub用户名>.github.io/word-cards/`
+把下面的链接发给同学,即可直接在手机或电脑浏览器打开使用,无需下载:
+
+**https://haogesong2011-collab.github.io/word-cards/**
 
 ## 功能
 
