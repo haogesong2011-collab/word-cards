@@ -1,0 +1,355 @@
+:root {
+  --bg: #0f1226;
+  --bg-soft: #1a1f3d;
+  --panel: #1e2547;
+  --panel-2: #262e58;
+  --text: #eef1ff;
+  --muted: #9aa3cf;
+  --accent: #6c8cff;
+  --green: #34d399;
+  --green-d: #059669;
+  --red: #fb7185;
+  --red-d: #e11d48;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background: radial-gradient(1200px 800px at 70% -10%, #2a306a 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.screen {
+  width: 100%;
+  max-width: 560px;
+  padding: 22px 18px 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- 设置界面 ---------- */
+.setup-head { text-align: center; margin: 10px 0 18px; }
+.setup-head h1 {
+  font-size: 34px;
+  margin: 0;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #8aa2ff, #c4a0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.subtitle { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+.card-panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.panel-label { font-weight: 600; font-size: 15px; }
+.panel-actions { display: flex; gap: 14px; }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.unit-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-2);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.unit-chip.selected {
+  border-color: var(--accent);
+  background: rgba(108, 140, 255, 0.16);
+}
+.unit-chip input { display: none; }
+.unit-chip .u-name { font-weight: 600; font-size: 14px; }
+.unit-chip .u-meta { color: var(--muted); font-size: 12px; margin-left: auto; }
+.unit-chip .u-meta .u-bad { color: var(--red); }
+
+.seg-control {
+  display: flex;
+  background: var(--panel-2);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.seg-control button {
+  flex: 1;
+  border: none;
+  background: none;
+  color: var(--muted);
+  padding: 9px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.seg-control button.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.check-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.review-info { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.5; }
+.review-info b.warn { color: var(--red); }
+.review-info b.ok { color: var(--green); }
+
+.btn-col { display: flex; flex-direction: column; gap: 10px; }
+
+.primary-btn {
+  background: linear-gradient(90deg, #6c8cff, #8a6cff);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(108, 140, 255, 0.35);
+}
+.primary-btn:active { transform: translateY(1px); }
+
+.ghost-btn {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.ghost-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.danger-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+  cursor: pointer;
+  align-self: center;
+}
+.danger-link:hover { color: var(--red); }
+
+/* ---------- 学习界面 ---------- */
+.study-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.icon-btn {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; }
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--panel-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6c8cff, #8a6cff);
+  transition: width .25s ease;
+}
+.progress-text { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.stat-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.stat {
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--panel);
+  padding: 6px 12px;
+  border-radius: 99px;
+}
+.stat b { font-size: 14px; margin-left: 2px; }
+.stat.known b { color: var(--green); }
+.stat.unknown b { color: var(--red); }
+.stat.left b { color: var(--text); }
+
+.card-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.flashcard {
+  width: 100%;
+  height: 320px;
+  perspective: 1400px;
+  cursor: pointer;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.face-front {
+  background: linear-gradient(160deg, #2b3470, #1c2350);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.face-back {
+  background: linear-gradient(160deg, #3a2d6b, #221a4a);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: rotateY(180deg);
+}
+.face-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(0,0,0,0.2);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.word-text {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+  word-break: break-word;
+}
+.face-back .word-text { font-size: 24px; font-weight: 600; }
+
+.flip-hint { color: var(--muted); font-size: 13px; margin: 0; }
+
+.study-foot {
+  display: flex;
+  gap: 14px;
+  padding-top: 10px;
+}
+.judge-btn {
+  flex: 1;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+}
+.judge-btn:active { transform: translateY(1px); }
+.judge-emoji { font-size: 22px; }
+.unknown-btn { background: linear-gradient(160deg, #fb7185, #e11d48); }
+.known-btn { background: linear-gradient(160deg, #34d399, #059669); }
+
+/* ---------- 完成界面 ---------- */
+#done { align-items: center; justify-content: center; }
+.done-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+.done-emoji { font-size: 56px; }
+.done-card h2 { margin: 10px 0 6px; font-size: 24px; }
+.done-stats { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 6px 0 22px; }
+.done-stats b.ok { color: var(--green); }
+.done-stats b.warn { color: var(--red); }
+
+/* 卡片切换动画 */
+.flashcard.swap-out { animation: swapOut .18s ease forwards; }
+.flashcard.swap-in { animation: swapIn .22s ease; }
+@keyframes swapOut { to { opacity: 0; transform: scale(.96) translateY(8px); } }
+@keyframes swapIn { from { opacity: 0; transform: scale(.96) translateY(-8px); } to { opacity: 1; } }
+
+@media (max-width: 380px) {
+  .word-text { font-size: 26px; }
+  .flashcard { height: 280px; }
+}

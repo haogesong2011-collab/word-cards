@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>单词卡 · 背单词</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 设置 / 开始界面 -->
+  <div id="setup" class="screen">
+    <header class="setup-head">
+      <h1>单词卡</h1>
+      <p class="subtitle">一张一张过 · 分清会与不会 · 只刷不会的</p>
+    </header>
+
+    <section class="card-panel">
+      <div class="panel-row">
+        <span class="panel-label">选择单元</span>
+        <div class="panel-actions">
+          <button class="link-btn" id="selectAll">全选</button>
+          <button class="link-btn" id="selectNone">清空</button>
+        </div>
+      </div>
+      <div id="unitList" class="unit-grid"></div>
+    </section>
+
+    <section class="card-panel">
+      <div class="panel-row">
+        <span class="panel-label">卡片正面先显示</span>
+      </div>
+      <div class="seg-control" id="frontSide">
+        <button data-side="en" class="active">英文</button>
+        <button data-side="zh">中文</button>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="shuffle" checked />
+        <span>打乱顺序</span>
+      </label>
+    </section>
+
+    <section class="card-panel" id="reviewPanel">
+      <div class="panel-row">
+        <span class="panel-label">复习</span>
+      </div>
+      <p class="review-info" id="reviewInfo">还没有标记过单词。</p>
+      <div class="btn-col">
+        <button class="primary-btn" id="startBtn">开始学习全部所选</button>
+        <button class="ghost-btn" id="reviewUnknownBtn" disabled>只复习「不会」的单词</button>
+      </div>
+      <button class="danger-link" id="resetBtn">清除所有进度记录</button>
+    </section>
+  </div>
+
+  <!-- 学习界面 -->
+  <div id="study" class="screen hidden">
+    <header class="study-head">
+      <button class="icon-btn" id="backBtn" title="返回">‹ 返回</button>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText">0 / 0</span>
+      </div>
+    </header>
+
+    <div class="stat-row" id="statRow">
+      <span class="stat known">会 <b id="knownCount">0</b></span>
+      <span class="stat unknown">不会 <b id="unknownCount">0</b></span>
+      <span class="stat left">剩余 <b id="leftCount">0</b></span>
+    </div>
+
+    <main class="card-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner" id="flashcardInner">
+          <div class="face face-front">
+            <span class="face-tag" id="frontTag">英文</span>
+            <p class="word-text" id="frontText"></p>
+          </div>
+          <div class="face face-back">
+            <span class="face-tag" id="backTag">中文</span>
+            <p class="word-text" id="backText"></p>
+          </div>
+        </div>
+      </div>
+      <p class="flip-hint" id="flipHint">点击卡片 / 按空格 翻面</p>
+    </main>
+
+    <footer class="study-foot">
+      <button class="judge-btn unknown-btn" id="markUnknown">
+        <span class="judge-emoji">✗</span><span>不会</span>
+      </button>
+      <button class="judge-btn known-btn" id="markKnown">
+        <span class="judge-emoji">✓</span><span>会了</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 完成界面 -->
+  <div id="done" class="screen hidden">
+    <div class="done-card">
+      <div class="done-emoji">🎉</div>
+      <h2 id="doneTitle">本轮完成！</h2>
+      <p class="done-stats" id="doneStats"></p>
+      <div class="btn-col">
+        <button class="primary-btn" id="doneReviewBtn">复习本轮「不会」的单词</button>
+        <button class="ghost-btn" id="doneAgainBtn">再来一遍</button>
+        <button class="ghost-btn" id="doneHomeBtn">返回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
